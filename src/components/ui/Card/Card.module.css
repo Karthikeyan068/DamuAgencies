@@ -1,0 +1,33 @@
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sharp);
+    padding: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+/* Red accent line on hover */
+.hoverable::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-primary);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--transition-base);
+}
+
+.hoverable:hover::before {
+    transform: scaleY(1);
+}
+
+.hoverable:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-hover);
+}

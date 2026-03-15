@@ -1,0 +1,76 @@
+/* ============================================
+   DAMU AGENCIES — DESIGN SYSTEM TOKENS
+   Cinematic Industrial Theme
+   ============================================ */
+
+:root {
+  /* ---- Colors ---- */
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c;
+  --color-primary-light: rgba(225, 29, 72, 0.15);
+  --color-bg: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-hover: #111111;
+  --color-surface-alt: #050505;
+  --color-border: #1a1a1a;
+  --color-border-hover: #2a2a2a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0a0;
+  --color-text-muted: #666666;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #eab308;
+  --color-info: #3b82f6;
+
+  /* ---- Gradients ---- */
+  --gradient-surface: linear-gradient(180deg, #0a0a0a, #050505);
+  --gradient-accent: linear-gradient(90deg, rgba(225,29,72,0), rgba(225,29,72,0.35), rgba(225,29,72,0));
+  --gradient-hero: radial-gradient(circle at center, rgba(225,29,72,0.15), transparent 60%);
+  --gradient-footer: linear-gradient(180deg, #050505, #000000);
+  --gradient-card-hover: linear-gradient(to top, rgba(225,29,72,0.15), transparent);
+
+  /* ---- Typography ---- */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ---- Spacing (8px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* ---- Layout ---- */
+  --max-width: 1280px;
+  --header-height: 72px;
+  --section-padding: 120px;
+  --section-padding-tablet: 80px;
+  --section-padding-mobile: 60px;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 60px rgba(225, 29, 72, 0.25);
+  --shadow-glow-sm: 0 0 30px rgba(225, 29, 72, 0.15);
+
+  /* ---- Border Radius ---- */
+  --radius-sharp: 2px;
+  --radius-pill: 999px;
+
+  /* ---- Transitions ---- */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-button: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+
+  /* ---- Z-index ---- */
+  --z-header: 1000;
+  --z-modal: 1100;
+  --z-overlay: 900;
+}

@@ -1,0 +1,95 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: var(--radius-sharp);
+    cursor: pointer;
+    transition: var(--transition-button);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+/* Primary: Red bg, white text */
+.primary {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+}
+
+.primary:hover {
+    background: #ffffff;
+    color: var(--color-primary);
+    border-color: #ffffff;
+}
+
+/* Secondary: Transparent, white border */
+.secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+.secondary:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Danger */
+.danger {
+    background: var(--color-danger);
+    color: #ffffff;
+    border: 1px solid var(--color-danger);
+}
+
+.danger:hover {
+    background: transparent;
+    color: var(--color-danger);
+}
+
+/* On red background */
+.onRed {
+    background: #ffffff;
+    color: var(--color-primary);
+    border: 1px solid #ffffff;
+}
+
+.onRed:hover {
+    background: transparent;
+    color: #ffffff;
+}
+
+.outlineOnRed {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+.outlineOnRed:hover {
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
