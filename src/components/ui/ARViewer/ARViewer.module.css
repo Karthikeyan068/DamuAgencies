@@ -1,0 +1,250 @@
+/* ============================================
+   AR VIEWER — FULLSCREEN OVERLAY
+   ============================================ */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+}
+
+/* Camera feed fills the background */
+.cameraFeed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Three.js canvas on top of camera */
+.canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+/* Warning banner at bottom */
+.warningBanner {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: rgba(234, 179, 8, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(234, 179, 8, 0.3);
+    font-size: 12px;
+    color: #fbbf24;
+    line-height: 1.5;
+}
+
+.warningIcon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Top bar */
+.topBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.arBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(225, 29, 72, 0.2);
+    border: 1px solid rgba(225, 29, 72, 0.5);
+    padding: 6px 14px;
+    border-radius: 2px;
+}
+
+.arDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e11d48;
+    animation: arPulse 2s ease-in-out infinite;
+}
+
+@keyframes arPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 4px #e11d48;
+    }
+
+    50% {
+        opacity: 0.4;
+        box-shadow: none;
+    }
+}
+
+.arLabel {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #e11d48;
+}
+
+.productLabel {
+    font-family: var(--font-heading, 'Inter', sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.closeBtn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.closeBtn:hover {
+    background: rgba(225, 29, 72, 0.5);
+    border-color: rgba(225, 29, 72, 0.8);
+}
+
+/* Controls hint */
+.controlsHint {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 24px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controlsHint span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+}
+
+/* Loading overlay */
+.loadingOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #e11d48;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loadingText {
+    font-family: var(--font-heading, 'Inter', sans-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+.loadingSubtext {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+.errorText {
+    font-size: 16px;
+    color: #fbbf24;
+    text-align: center;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.retryBtn {
+    margin-top: 8px;
+    padding: 12px 32px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    color: white;
+    font-family: var(--font-heading, 'Inter', sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.retryBtn:hover {
+    background: rgba(225, 29, 72, 0.3);
+    border-color: rgba(225, 29, 72, 0.5);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .controlsHint {
+        gap: 12px;
+        padding: 8px 16px;
+    }
+
+    .controlsHint span {
+        font-size: 10px;
+    }
+
+    .productLabel {
+        display: none;
+    }
+
+    .warningBanner {
+        font-size: 11px;
+        padding: 10px 16px;
+    }
+}

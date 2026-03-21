@@ -1,0 +1,160 @@
+.page {
+    padding: var(--space-7) 0 var(--section-padding);
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: var(--space-9);
+}
+
+.monoLabel {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: var(--space-3);
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+}
+
+.story {
+    max-width: 800px;
+    margin: 0 auto var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.story p {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.badgeSection {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-9);
+}
+
+.logoBadge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sharp);
+    padding: var(--space-5) var(--space-6);
+}
+
+.logoBadgeImage {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1.1);
+}
+
+.badgeText {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.mvGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    margin-bottom: var(--space-9);
+}
+
+.mvCard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sharp);
+    padding: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.mvTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.mvText {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.sectionTitle {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    margin-bottom: var(--space-6);
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+}
+
+.valueCard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sharp);
+    padding: var(--space-6);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.valueCard:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-hover);
+}
+
+.valueIcon {
+    font-size: 36px;
+}
+
+.valueTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.valueDesc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .mvGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .valuesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+}
