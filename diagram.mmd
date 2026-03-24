@@ -1,0 +1,72 @@
+graph TD
+    %% Styling
+    classDef page fill:#f9f9f9,stroke:#333,stroke-width:2px;
+    classDef action fill:#dbeafe,stroke:#2563eb,stroke-width:2px;
+    classDef auth fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef db fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
+    classDef admin fill:#fce7f3,stroke:#db2777,stroke-width:2px;
+
+    %% Entry Point
+    Start((Visitor / User)):::page --> Home[Home Page]:::page
+
+    %% Public Navigation
+    Home --> NavProducts[Products Page]:::page
+    Home --> NavBlogs[Blogs Page]:::page
+    Home --> NavAbout[About Us]:::page
+    Home --> NavContact[Contact Page]:::page
+    Home --> AuthGate{Logged In?}:::auth
+
+    %% Products Flow
+    NavProducts --> ProductList{Browse Products}
+    ProductList --> Filter[Filter by Category]:::action
+    ProductList --> ViewProduct[View Product Details]:::page
+    ViewProduct --> AR[AR 3D Preview]:::action
+    ViewProduct --> Specs[View Specifications]:::action
+    ViewProduct --> InquiryBtn{Click "I'm Interested"}
+
+    %% Inquiry Flow
+    InquiryBtn -- Logged Out --> RedirectProfile[Redirect to Login]:::auth
+    InquiryBtn -- Logged In --> SubmitInq[Submit Inquiry]:::action
+    NavContact --> SubmitContact[Submit Contact Form]:::action
+    
+    SubmitInq --> DB_Inq[(Supabase: Inquiries Table)]:::db
+    SubmitContact --> DB_Inq
+
+    %% Blog Flow
+    NavBlogs --> BlogList{Browse Articles}
+    BlogList --> ExternalBlog[Open External Article ↗]:::action
+
+    %% Authentication Flow
+    AuthGate -- No --> Login[Login / Sign Up]:::auth
+    Login --> DB_Auth[(Supabase Auth)]:::db
+    DB_Auth --> CreateProfile[(Supabase: Profiles)]:::db
+    
+    AuthGate -- Yes --> CheckRole{User Role?}:::auth
+
+    %% Standard User Flow
+    CheckRole -- "user" --> Profile[User Profile]:::page
+    Profile --> EditProfile[Edit Contact Info]:::action
+    Profile --> UserInq[View Past Inquiries]:::action
+    EditProfile --> CreateProfile
+    UserInq -. Reads .- DB_Inq
+
+    %% Admin Flow
+    CheckRole -- "admin" --> AdminDash[Admin Dashboard]:::admin
+    
+    AdminDash --> ManageProd[Manage Products]:::admin
+    AdminDash --> ManageInq[Manage Inquiries]:::admin
+    
+    %% Admin Actions
+    ManageProd --> AddEdit[Add / Edit Product]:::action
+    ManageProd --> DelProd[Delete Product]:::action
+    ManageInq --> ViewInqList[View All Inquiries]:::action
+    ManageInq --> UpdateStatus[Update Status: New/Contacted/Resolved/Archived]:::action
+    
+    AddEdit --> DB_Prod[(Supabase: Products/Categories)]:::db
+    DelProd --> DB_Prod
+    UpdateStatus --> DB_Inq
+    DB_Prod -. Supplies Data To .- ProductList
+    DB_Prod -. Supplies Data To .- AdminDash
+    
+    %% Links
+    RedirectProfile --> Login

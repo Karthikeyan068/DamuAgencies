@@ -1,0 +1,124 @@
+.adminLayout {
+    display: flex;
+    min-height: calc(100vh - var(--header-height));
+}
+
+.sidebar {
+    width: 260px;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+}
+
+.sidebarTop {
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logoImage {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1.1);
+}
+
+.logoText {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-text-primary);
+}
+
+.nav {
+    flex: 1;
+    padding: var(--space-4) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sharp);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.navItem:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.navActive {
+    background: rgba(225, 29, 72, 0.1) !important;
+    color: var(--color-primary) !important;
+}
+
+.navIcon {
+    font-size: 18px;
+}
+
+.sidebarBottom {
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.backLink {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+.content {
+    flex: 1;
+    padding: var(--space-6);
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .adminLayout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+    }
+
+    .nav {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: var(--space-2);
+    }
+
+    .navItem {
+        white-space: nowrap;
+    }
+
+    .sidebarBottom {
+        display: none;
+    }
+}
