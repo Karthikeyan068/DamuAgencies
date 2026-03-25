@@ -13,15 +13,17 @@ import styles from './page.module.css';
 
 const ARViewer = lazy(() => import('@/components/ui/ARViewer/ARViewer'));
 
-function getModelUrl(imageUrl) {
-    if (!imageUrl) return '/models/chinese.glb';
-    const lowerUrl = imageUrl.toLowerCase();
-    
+function getModelUrl(product) {
+    // Use product-specific modelUrl if available
+    if (product.modelUrl) return product.modelUrl;
+
+    // Fallback: guess from imageUrl for legacy/unmapped products
+    const lowerUrl = (product.imageUrl || '').toLowerCase();
     if (lowerUrl.includes('caliper')) return '/models/caliper.glb';
     if (lowerUrl.includes('gmt')) return '/models/gmt_taiwan.glb';
     if (lowerUrl.includes('lds1g') || lowerUrl.includes('lds-1g')) return '/models/grain_moisture_meter.glb';
     if (lowerUrl.includes('digital-grain')) return '/models/oga.glb';
-    
+
     return '/models/chinese.glb';
 }
 
@@ -89,7 +91,7 @@ export default function ProductDetailPage({ params }) {
 
     const specs = product.specifications ? Object.entries(product.specifications) : [];
     const hasModel = true;
-    const currentModelUrl = getModelUrl(product.imageUrl);
+    const currentModelUrl = getModelUrl(product);
 
     return (
         <div className={styles.page}>

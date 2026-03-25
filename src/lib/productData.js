@@ -76,6 +76,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/whiteness-meter.jpg',
+        modelUrl: '/models/whiteness.glb',
         specifications: {
             'Measurement Range': '0 - 120',
             'Resolution': '0.1',
@@ -137,6 +138,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/lab-rice-husker-500x500.jpg',
+        modelUrl: '/models/ricehuskerpsi.glb',
         specifications: {
             'Brand': 'PSI',
             'Power': 'AC 220V / 50Hz',
@@ -157,6 +159,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/lab-scale-mini-rice-mill-ltjm-2099-1000x1000.jpg',
+        modelUrl: '/models/minimill.glb',
         specifications: {
             'Model': 'LTJM-2099',
             'Power': 'AC 220V',
@@ -177,6 +180,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/rice-lab-polisher.jpg',
+        modelUrl: '/models/labpolisher.glb',
         specifications: {
             'Power': 'AC 220V / 50Hz',
             'Motor': '0.37 kW',
@@ -197,6 +201,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/seed-grader-paddy-cleaner-6707.jpg',
+        modelUrl: '/models/seedgraderpaddycleaner.glb',
         specifications: {
             'Brand': 'Indosaw',
             'Type': 'Lab Model Seed Grader',
@@ -218,6 +223,7 @@ export const products = [
         isAvailable: false,
         isVisible: true,
         imageUrl: '/images/products/laboratory-husker.jpg',
+        modelUrl: '/models/laboratoryricehusker.glb',
         specifications: {
             'Type': 'Laboratory Husker',
             'Power': 'AC 220V',
@@ -237,6 +243,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/infrared-thermometer.jpg',
+        modelUrl: '/models/infrared.glb',
         specifications: {
             'Model': 'TS-A1',
             'Range': '32°C - 42.9°C (Body)',
