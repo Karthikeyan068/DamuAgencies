@@ -191,10 +191,6 @@ export default function ProfilePage() {
                                 <span className={styles.infoValue}>{profile?.phone || '—'}</span>
                             </div>
                             <div className={styles.infoCard}>
-                                <span className={styles.infoLabel}>Role</span>
-                                <span className={styles.infoValue}>{profile?.role || 'user'}</span>
-                            </div>
-                            <div className={styles.infoCard}>
                                 <span className={styles.infoLabel}>Member Since</span>
                                 <span className={styles.infoValue}>
                                     {profile?.created_at ? new Date(profile.created_at).toLocaleDateString() : '—'}

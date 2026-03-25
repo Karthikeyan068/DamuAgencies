@@ -37,12 +37,16 @@ export default function SignupPage() {
             return;
         }
 
-        // Also update the profiles table directly with company and phone
+        // Upsert the profiles table — handles case where trigger hasn't created the row yet
         if (data?.user) {
             await supabase
                 .from('profiles')
-                .update({ company, phone, full_name: fullName })
-                .eq('id', data.user.id);
+                .upsert({
+                    id: data.user.id,
+                    full_name: fullName,
+                    company,
+                    phone,
+                }, { onConflict: 'id' });
         }
 
         setSuccess('Account created! Check your email for a confirmation link, or try logging in.');
