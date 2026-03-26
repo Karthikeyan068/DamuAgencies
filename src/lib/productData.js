@@ -13,7 +13,7 @@ export const products = [
         isAvailable: true,
         isVisible: true,
         imageUrl: '/images/products/Grain-Moisture-Meter-LDS1G.jpg',
-        modelUrl: '/models/chinese.glb',
+        modelUrl: '/models/grain_moisture_meter.glb',
         specifications: {
             'Accuracy': '±0.5%',
             'Moisture Range': '3% - 35%',
